@@ -1,3 +1,4 @@
+#pragma once
 //*********************************************************
 //
 // Copyright (c) Microsoft. All rights reserved.
@@ -12,6 +13,7 @@
 #ifndef __D3DX12_H__
 #define __D3DX12_H__
 
+#include <simple_os_defs.h>
 #include "d3d12.h"
 
 #if defined( __cplusplus )

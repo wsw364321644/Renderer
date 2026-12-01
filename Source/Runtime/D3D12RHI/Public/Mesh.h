@@ -10,7 +10,7 @@
 
 #include <DirectXCollision.h>  // For BoundingBox
 #include <DirectXMath.h>       // For XMFLOAT3, XMFLOAT2
-
+#include <simple_os_defs.h>
 #include <d3d12.h>  // For D3D12_INPUT_LAYOUT_DESC, D3D12_INPUT_ELEMENT_DESC
 
 #include <map>     // For std::map

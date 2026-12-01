@@ -1,33 +1,32 @@
+#pragma once
 //
-//	The MIT License
+//  The MIT License
 //
-//	Copyright (c) 2010 James E Beveridge
+//  Copyright (c) 2010 James E Beveridge
 //
-//	Permission is hereby granted, free of charge, to any person obtaining a copy
-//	of this software and associated documentation files (the "Software"), to deal
-//	in the Software without restriction, including without limitation the rights
-//	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-//	copies of the Software, and to permit persons to whom the Software is
-//	furnished to do so, subject to the following conditions:
+//  Permission is hereby granted, free of charge, to any person obtaining a copy
+//  of this software and associated documentation files (the "Software"), to deal
+//  in the Software without restriction, including without limitation the rights
+//  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//  copies of the Software, and to permit persons to whom the Software is
+//  furnished to do so, subject to the following conditions:
 //
-//	The above copyright notice and this permission notice shall be included in
-//	all copies or substantial portions of the Software.
+//  The above copyright notice and this permission notice shall be included in
+//  all copies or substantial portions of the Software.
 //
-//	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-//	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-//	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-//	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-//	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-//	THE SOFTWARE.
+//  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+//  THE SOFTWARE.
 
 
-//	This sample code is for my blog entry titled, "Understanding ReadDirectoryChangesW"
-//	http://qualapps.blogspot.com/2010/05/understanding-readdirectorychangesw.html
-//	See ReadMe.txt for overview information.
-
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
+//  This sample code is for my blog entry titled, "Understanding ReadDirectoryChangesW"
+//  http://qualapps.blogspot.com/2010/05/understanding-readdirectorychangesw.html
+//  See ReadMe.txt for overview information.
+#include <simple_os_defs.h>
 
 #include <string>
 #include <vector>
@@ -47,61 +46,61 @@ class CReadChangesServer;
 class CReadChangesRequest
 {
 public:
-	CReadChangesRequest(CReadChangesServer* pServer, const std::wstring& sz, BOOL b, DWORD dw, DWORD size);
+    CReadChangesRequest(CReadChangesServer* pServer, const std::wstring& sz, BOOL b, DWORD dw, DWORD size);
 
-	~CReadChangesRequest();
+    ~CReadChangesRequest();
 
     bool operator==( const CReadChangesRequest& other ) const;
 
-	bool OpenDirectory();
+    bool OpenDirectory();
 
-	void BeginRead();
+    void BeginRead();
 
-	// The dwSize is the actual number of bytes sent to the APC.
-	void BackupBuffer(DWORD dwSize)
-	{
-		// We could just swap back and forth between the two
-		// buffers, but this code is easier to understand and debug.
-		memcpy(&m_BackupBuffer[0], &m_Buffer[0], dwSize);
-	}
+    // The dwSize is the actual number of bytes sent to the APC.
+    void BackupBuffer(DWORD dwSize)
+    {
+        // We could just swap back and forth between the two
+        // buffers, but this code is easier to understand and debug.
+        memcpy(&m_BackupBuffer[0], &m_Buffer[0], dwSize);
+    }
 
-	void ProcessNotification();
+    void ProcessNotification();
 
-	void RequestTermination()
-	{
-		::CancelIo(m_hDirectory);
-		::CloseHandle(m_hDirectory);
-		m_hDirectory = nullptr;
-	}
+    void RequestTermination()
+    {
+        ::CancelIo(m_hDirectory);
+        ::CloseHandle(m_hDirectory);
+        m_hDirectory = nullptr;
+    }
 
-	CReadChangesServer* m_pServer;
+    CReadChangesServer* m_pServer;
 
 protected:
 
-	static VOID CALLBACK NotificationCompletion(
-			DWORD dwErrorCode,							// completion code
-			DWORD dwNumberOfBytesTransfered,			// number of bytes transferred
-			LPOVERLAPPED lpOverlapped);					// I/O information buffer
+    static VOID CALLBACK NotificationCompletion(
+            DWORD dwErrorCode,                          // completion code
+            DWORD dwNumberOfBytesTransfered,            // number of bytes transferred
+            LPOVERLAPPED lpOverlapped);                 // I/O information buffer
 
-	// Parameters from the caller for ReadDirectoryChangesW().
+    // Parameters from the caller for ReadDirectoryChangesW().
     DWORD           m_dwFlags;
     BOOL            m_bChildren;
     std::filesystem::path        m_DirectoryPath;
 
-	// Result of calling CreateFile().
-	HANDLE		m_hDirectory;
+    // Result of calling CreateFile().
+    HANDLE      m_hDirectory;
 
-	// Required parameter for ReadDirectoryChangesW().
-	OVERLAPPED	m_Overlapped;
+    // Required parameter for ReadDirectoryChangesW().
+    OVERLAPPED  m_Overlapped;
 
-	// Data buffer for the request.
-	// Since the memory is allocated by malloc, it will always
-	// be aligned as required by ReadDirectoryChangesW().
-	std::vector<BYTE> m_Buffer;
+    // Data buffer for the request.
+    // Since the memory is allocated by malloc, it will always
+    // be aligned as required by ReadDirectoryChangesW().
+    std::vector<BYTE> m_Buffer;
 
-	// Double buffer strategy so that we can issue a new read
-	// request before we process the current buffer.
-	std::vector<BYTE> m_BackupBuffer;
+    // Double buffer strategy so that we can issue a new read
+    // request before we process the current buffer.
+    std::vector<BYTE> m_BackupBuffer;
 };
 
 ///////////////////////////////////////////////////////////////////////////
@@ -113,48 +112,48 @@ protected:
 class CReadChangesServer
 {
 public:
-	CReadChangesServer(CReadDirectoryChanges* pParent)
-	{
-		m_bTerminate=false; m_nOutstandingRequests=0;m_pBase=pParent;
-	}
+    CReadChangesServer(CReadDirectoryChanges* pParent)
+    {
+        m_bTerminate=false; m_nOutstandingRequests=0;m_pBase=pParent;
+    }
 
-	static unsigned int WINAPI ThreadStartProc(LPVOID arg)
-	{
-		CReadChangesServer* pServer = (CReadChangesServer*)arg;
-		pServer->Run();
-		return 0;
-	}
+    static unsigned int WINAPI ThreadStartProc(LPVOID arg)
+    {
+        CReadChangesServer* pServer = (CReadChangesServer*)arg;
+        pServer->Run();
+        return 0;
+    }
 
-	// Called by QueueUserAPC to start orderly shutdown.
-	static void CALLBACK TerminateProc(__in  ULONG_PTR arg)
-	{
-		CReadChangesServer* pServer = (CReadChangesServer*)arg;
-		pServer->RequestTermination();
-	}
+    // Called by QueueUserAPC to start orderly shutdown.
+    static void CALLBACK TerminateProc(__in  ULONG_PTR arg)
+    {
+        CReadChangesServer* pServer = (CReadChangesServer*)arg;
+        pServer->RequestTermination();
+    }
 
-	// Called by QueueUserAPC to add another directory.
-	static void CALLBACK AddDirectoryProc(__in  ULONG_PTR arg)
-	{
-		CReadChangesRequest* pRequest = (CReadChangesRequest*)arg;
-		pRequest->m_pServer->AddDirectory(pRequest);
-	}
+    // Called by QueueUserAPC to add another directory.
+    static void CALLBACK AddDirectoryProc(__in  ULONG_PTR arg)
+    {
+        CReadChangesRequest* pRequest = (CReadChangesRequest*)arg;
+        pRequest->m_pServer->AddDirectory(pRequest);
+    }
 
-	CReadDirectoryChanges* m_pBase;
+    CReadDirectoryChanges* m_pBase;
 
-	volatile DWORD m_nOutstandingRequests;
+    volatile DWORD m_nOutstandingRequests;
 
 protected:
 
-	void Run()
-	{
-		while (m_nOutstandingRequests || !m_bTerminate)
-		{
-			DWORD rc = ::SleepEx(INFINITE, true);
-		}
-	}
+    void Run()
+    {
+        while (m_nOutstandingRequests || !m_bTerminate)
+        {
+            DWORD rc = ::SleepEx(INFINITE, true);
+        }
+    }
 
-	void AddDirectory( CReadChangesRequest* pBlock )
-	{
+    void AddDirectory( CReadChangesRequest* pBlock )
+    {
         Blocks::iterator iter = std::find_if( m_pBlocks.begin(), m_pBlocks.end(), 
                                               [=] ( const CReadChangesRequest* pChangeRequest )
                                               {
@@ -171,25 +170,25 @@ protected:
         {
             delete pBlock;
         }
-	}
-	
-	void RequestTermination()
-	{
-		m_bTerminate = true;
+    }
+    
+    void RequestTermination()
+    {
+        m_bTerminate = true;
 
-		for (DWORD i=0; i<m_pBlocks.size(); ++i)
-		{
-			// Each Request object will delete itself.
-			m_pBlocks[i]->RequestTermination();
-		}
+        for (DWORD i=0; i<m_pBlocks.size(); ++i)
+        {
+            // Each Request object will delete itself.
+            m_pBlocks[i]->RequestTermination();
+        }
 
-		m_pBlocks.clear();
-	}
+        m_pBlocks.clear();
+    }
 
     typedef std::vector<CReadChangesRequest*> Blocks;
-	Blocks m_pBlocks;
+    Blocks m_pBlocks;
 
-	bool m_bTerminate;
+    bool m_bTerminate;
 };
 
 }

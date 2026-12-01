@@ -8,7 +8,7 @@
  *  @brief A wrapper for a DX12 resource. This provides a base class for all
  *  other resource types (Buffers & Textures).
  */
-
+#include <simple_os_defs.h>
 #include <d3d12.h>
 #include <wrl.h>
 

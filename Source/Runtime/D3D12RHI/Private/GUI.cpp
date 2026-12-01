@@ -203,7 +203,8 @@ void GUI::NewFrame(double delta)
     io.KeyShift = (::GetKeyState(VK_SHIFT) & 0x8000) != 0;
     io.KeyAlt = (::GetKeyState(VK_MENU) & 0x8000) != 0;
     io.KeySuper = false;
-    // io.KeysDown[], io.MousePos, io.MouseDown[], io.MouseWheel: filled by the WndProc handler below.
+    // io.MousePos, io.MouseDown[], io.MouseWheel: filled by the WndProc handler below.
+    // Keyboard state is reported through io.AddKeyEvent() by FSlateManager::OnKeyDown/OnKeyUp.
 
     ImGui::NewFrame();
 }
@@ -291,13 +292,15 @@ void GUI::Render( const std::shared_ptr<CommandList>& commandList, const RenderT
 
                 if ( scissorRect.right - scissorRect.left > 0.0f && scissorRect.bottom - scissorRect.top > 0.0 )
                 {
-                    if (drawCmd.TextureId != NULL) {
-                        commandList->SetShaderResourceView(RootParameters::FontTexture, 0,* (std::shared_ptr<Texture>*)drawCmd.TextureId,
+                    // Since ImGui 1.92, ImDrawCmd::TextureId became ImDrawCmd::TexRef.
+                    const ImTextureID TexID = drawCmd.TexRef.GetTexID();
+                    if (TexID != ImTextureID_Invalid) {
+                        commandList->SetShaderResourceView(RootParameters::FontTexture, 0,* (std::shared_ptr<Texture>*)TexID,
                             D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
                     }
                     commandList->SetScissorRect( scissorRect );
                     commandList->DrawIndexed( drawCmd.ElemCount, 1, indexOffset );
-                    if (drawCmd.TextureId != NULL) {
+                    if (TexID != ImTextureID_Invalid) {
                         commandList->SetShaderResourceView(RootParameters::FontTexture, 0, m_FontSRV,
                             D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
                     }

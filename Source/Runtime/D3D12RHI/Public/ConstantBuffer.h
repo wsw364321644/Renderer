@@ -9,7 +9,7 @@
  */
 
 #include "Buffer.h"
-
+#include <simple_os_defs.h>
 #include <d3d12.h> // For ID3D12Resource
 #include <wrl/client.h> // For ComPtr
 

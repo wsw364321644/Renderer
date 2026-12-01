@@ -7,8 +7,7 @@
  *  @brief Precompiled Header File for DX12Lib.
  */
 
-#define WIN32_LEAN_AND_MEAN
-#include <Windows.h>
+#include <simple_os_defs.h>
 #include <shellapi.h>  // For CommandLineToArgvW
 
 // In order to define a function called CreateWindow, the Windows macro needs to

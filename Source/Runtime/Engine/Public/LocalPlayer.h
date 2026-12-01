@@ -7,5 +7,5 @@ public:
 
     FLocalPlayer();
     virtual ~FLocalPlayer();
-	struct FPlatformUserId PlatformUserId;
+    struct FPlatformUserId PlatformUserId;
 };

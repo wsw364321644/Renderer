@@ -1,8 +1,7 @@
 #pragma once
 #include "PlatformHelper.h"
 #include <exception>
-#define WIN32_LEAN_AND_MEAN
-#include <Windows.h> // For HRESULT
+#include <simple_os_defs.h>
 #include <comdef.h> // For _com_error class (used to decode HR result codes).
 // From DXSampleHelper.h 
 // Source: https://github.com/Microsoft/DirectX-Graphics-Samples

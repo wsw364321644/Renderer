@@ -92,13 +92,13 @@ enum class KeyState
 
 enum class EModifierKey : uint8_t
 {
-    LeftShift,		// VK_LSHIFT
-    RightShift,		// VK_RSHIFT
-    LeftControl,	// VK_LCONTROL
-    RightControl,	// VK_RCONTROL
-    LeftAlt,		// VK_LMENU
-    RightAlt,		// VK_RMENU
-    CapsLock,		// VK_CAPITAL
+    LeftShift,      // VK_LSHIFT
+    RightShift,     // VK_RSHIFT
+    LeftControl,    // VK_LCONTROL
+    RightControl,   // VK_RCONTROL
+    LeftAlt,        // VK_LMENU
+    RightAlt,       // VK_RMENU
+    CapsLock,       // VK_CAPITAL
     Count,
 };
 
@@ -321,12 +321,12 @@ public:
     static inline ModifierKeysStateMask FromBools(const bool bLShift, const bool bRShift, const bool bLControl, const bool bRControl, const bool bLAlt, const bool bRAlt)
     {
         ModifierKeysStateMask ModifierMask = 0;
-        if (bLShift)	ModifierMask |= EModifierKeyToMask( EModifierKey::LeftShift);
-        if (bRShift)	ModifierMask |= EModifierKeyToMask( EModifierKey::RightShift);
-        if (bLControl)		ModifierMask |= EModifierKeyToMask(EModifierKey::LeftControl);
-        if (bRControl)		ModifierMask |= EModifierKeyToMask(EModifierKey::RightControl);
-        if (bLAlt)		ModifierMask |= EModifierKeyToMask(EModifierKey::LeftAlt);
-        if (bRAlt)		ModifierMask |= EModifierKeyToMask(EModifierKey::RightAlt);
+        if (bLShift)    ModifierMask |= EModifierKeyToMask( EModifierKey::LeftShift);
+        if (bRShift)    ModifierMask |= EModifierKeyToMask( EModifierKey::RightShift);
+        if (bLControl)      ModifierMask |= EModifierKeyToMask(EModifierKey::LeftControl);
+        if (bRControl)      ModifierMask |= EModifierKeyToMask(EModifierKey::RightControl);
+        if (bLAlt)      ModifierMask |= EModifierKeyToMask(EModifierKey::LeftAlt);
+        if (bRAlt)      ModifierMask |= EModifierKeyToMask(EModifierKey::RightAlt);
         return ModifierMask;
     }
 private:

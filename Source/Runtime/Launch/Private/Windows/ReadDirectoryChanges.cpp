@@ -31,7 +31,7 @@ using namespace ReadDirectoryChangesPrivate;
 //
 // Usage: SetThreadName ((DWORD)-1, "MainThread");
 // Source: https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-a-thread-name-in-native-code?view=vs-2015&redirectedfrom=MSDN
-#include <windows.h>
+#include <simple_os_defs.h>
 const DWORD MS_VC_EXCEPTION = 0x406D1388;
 #pragma pack( push, 8 )
 typedef struct tagTHREADNAME_INFO

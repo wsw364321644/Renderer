@@ -15,6 +15,6 @@ StaticMeshComponent::~StaticMeshComponent() {
 
 void StaticMeshComponent::LoadModelFile(const std::wstring& fileName, const std::function<bool(float)>& loadingProgress)
 {
-	ModelFile=ResourceManager::GetResourceManager()->LoadModelFile(fileName, loadingProgress);
+    ModelFile=ResourceManager::GetResourceManager()->LoadModelFile(fileName, loadingProgress);
 }
 

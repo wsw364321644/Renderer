@@ -8,14 +8,12 @@
  *
  *  @brief A Window class for the GameFramework.
  */
-
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
-#include <memory>
-#include <string>
 #include "GenericPlatform/GenericWindow.h"
 #include "GenericPlatform/GenericWindowDefinition.h"
+#include <simple_os_defs.h>
+#include <memory>
+#include <string>
+
 // Forward declarations
 class FWindowsApplication;
 LRESULT CALLBACK WndProc( HWND, UINT, WPARAM,

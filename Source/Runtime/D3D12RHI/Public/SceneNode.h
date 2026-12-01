@@ -14,6 +14,7 @@
 #include <vector>
 
 #include <DirectXMath.h>
+#include <DirectXCollision.h>
 
 namespace dx12lib
 {

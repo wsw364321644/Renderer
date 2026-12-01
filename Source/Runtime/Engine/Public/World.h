@@ -24,7 +24,7 @@ private:
     void OnAddComponent(FActor* InActor, ActorComponent* Component);
     void OnRemoveComponent(FActor* InActor, ActorComponent* Component);
     static int64_t ID_Counter;
-    std::map<uuids::uuid, std::shared_ptr<FActor>> Actors;
+    std::map<std::string, std::shared_ptr<FActor>> Actors;
 
     std::list<PrimitiveComponent*> CachedPrimitiveComponents;
 };

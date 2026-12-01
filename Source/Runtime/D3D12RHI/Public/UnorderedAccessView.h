@@ -9,7 +9,7 @@
  */
 
 #include <DescriptorAllocation.h>
-
+#include <simple_os_defs.h>
 #include <d3d12.h>  // For D3D12_UNORDERED_ACCESS_VIEW_DESC and D3D12_CPU_DESCRIPTOR_HANDLE
 #include <memory>   // For std::shared_ptr
 

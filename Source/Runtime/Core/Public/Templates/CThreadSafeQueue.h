@@ -1,35 +1,34 @@
+#pragma once
 //
-//	The MIT License
+//  The MIT License
 //
-//	Copyright (c) 2010 James E Beveridge
+//  Copyright (c) 2010 James E Beveridge
 //
-//	Permission is hereby granted, free of charge, to any person obtaining a
-// copy 	of this software and associated documentation files (the
-// "Software"), to deal 	in the Software without restriction, including
-// without limitation the rights 	to use, copy, modify, merge, publish,
-// distribute, sublicense, and/or sell 	copies of the Software, and to permit
+//  Permission is hereby granted, free of charge, to any person obtaining a
+// copy     of this software and associated documentation files (the
+// "Software"), to deal     in the Software without restriction, including
+// without limitation the rights    to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell  copies of the Software, and to permit
 // persons to whom the
-// Software is 	furnished to do so, subject to the following conditions:
+// Software is  furnished to do so, subject to the following conditions:
 //
-//	The above copyright notice and this permission notice shall be included
-// in 	all copies or substantial portions of the Software.
+//  The above copyright notice and this permission notice shall be included
+// in   all copies or substantial portions of the Software.
 //
-//	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-// OR 	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-//	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-// THE 	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-//	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-// FROM, 	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-// DEALINGS IN 	THE SOFTWARE.
+//  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+// THE  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+// FROM,    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+// DEALINGS IN  THE SOFTWARE.
 
-//	This sample code is for my blog entry titled, "Understanding
+//  This sample code is for my blog entry titled, "Understanding
 // ReadDirectoryChangesW"
-//	http://qualapps.blogspot.com/2010/05/understanding-readdirectorychangesw.html
-//	See ReadMe.txt for overview information.
+//  http://qualapps.blogspot.com/2010/05/understanding-readdirectorychangesw.html
+//  See ReadMe.txt for overview information.
 
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
+#include <simple_os_defs.h>
 #include <list>
 #include <mutex>
 
@@ -55,7 +54,7 @@ public:
 
     void push( const C& c )
     {
-        //		CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
+        //      CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
         // true );
         MutexLock lock( m_Crit );
 
@@ -76,7 +75,7 @@ public:
 
     bool pop( C& c )
     {
-        //		CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
+        //      CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
         // true );
         MutexLock lock( m_Crit );
 
@@ -102,7 +101,7 @@ public:
     // If overflow, use this to clear the queue.
     void clear()
     {
-        //		CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
+        //      CComCritSecLock<CComAutoCriticalSection> lock( m_Crit,
         // true );
         MutexLock lock( m_Crit );
 
@@ -126,7 +125,7 @@ public:
 
 protected:
     HANDLE m_hSemaphore;
-    //	CComAutoCriticalSection m_Crit;
+    //  CComAutoCriticalSection m_Crit;
     typedef std::unique_lock<std::mutex> MutexLock;
     std::mutex                           m_Crit;
 

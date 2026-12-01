@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cmath>
+
 
 //// Set the name of an std::thread.
 //// Useful for debugging.

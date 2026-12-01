@@ -47,10 +47,10 @@ SamplerState LinearRepeatSampler    : register(s0);
 float3 LinearToSRGB( float3 x )
 {
     // This is exactly the sRGB curve
-    //return x < 0.0031308 ? 12.92 * x : 1.055 * pow(abs(x), 1.0 / 2.4) - 0.055;
+    //return select( x < 0.0031308, 12.92 * x, 1.055 * pow( abs( x ), 1.0 / 2.4 ) - 0.055 );
 
     // This is cheaper but nearly equivalent
-    return x < 0.0031308 ? 12.92 * x : 1.13005 * sqrt( abs( x - 0.00228 ) ) - 0.13448 * x + 0.005719;
+    return select( x < 0.0031308, 12.92 * x, 1.13005 * sqrt( abs( x - 0.00228 ) ) - 0.13448 * x + 0.005719 );
 }
 
 float4 main( PixelShaderInput IN ) : SV_Target

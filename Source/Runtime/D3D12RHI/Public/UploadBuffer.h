@@ -9,7 +9,7 @@
  */
 
 #include "Defines.h"
-
+#include <simple_os_defs.h>
 #include <d3d12.h>
 #include <wrl.h>
 

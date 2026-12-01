@@ -2,22 +2,22 @@
 
 
 /**
- * Implements the main engine loop.	
+ * Implements the main engine loop. 
  */
 class FEngineLoop
 {
 public:
 
-	/** Default constructor. */
-	FEngineLoop();
+    /** Default constructor. */
+    FEngineLoop();
 
-	virtual ~FEngineLoop() { }
+    virtual ~FEngineLoop() { }
 
 public:
 
-	
-	bool Init();
-	void Tick();
-	void Run();
+    
+    bool Init();
+    void Tick();
+    void Run();
 };
 

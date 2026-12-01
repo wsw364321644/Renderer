@@ -8,8 +8,7 @@
  *  @brief Wrapper for ImGui. This class is used internally by the Window class.
  */
 
-#define WIN32_LEAN_AND_MEAN
-#include <Windows.h>  // For HWND
+#include <simple_os_defs.h> // For HWND
 
 #include <memory>  // For std::shared_ptr
 struct ImGuiContext;

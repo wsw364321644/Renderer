@@ -4,8 +4,8 @@ class SlateRHIRenderer  {
 
 
 public:
-	SlateRHIRenderer();
-	virtual ~SlateRHIRenderer();
+    SlateRHIRenderer();
+    virtual ~SlateRHIRenderer();
 
 
 };

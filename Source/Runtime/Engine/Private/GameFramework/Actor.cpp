@@ -1,10 +1,13 @@
 #include <GameFramework/Actor.h>
-#include<assert.h>
-#include "GenericPlatform/IDGenerator.h"
+#include <simple_uuid.h>
+#include <char_buffer_extension.h>
+#include <assert.h>
 FActor::FActor()  
 {
-	ID=IDGenerator::NewID();
-	assert(!ID.is_nil());
+    auto& buf = *FCharBuffer::GetThreadSingleton();
+    auto bres = GenHexUUID(buf);
+    assert(bres);
+    ID= buf.View();
 }
 
 FActor::~FActor()

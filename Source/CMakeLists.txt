@@ -70,33 +70,28 @@ set_source_files_properties(${COMPUTE_SHADER_FILES}
 
 add_executable(${TARGET_NAME} WIN32 ${SHADER_FILES})
 
-set_target_properties(${TARGET_NAME} PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_INSTALL_PREFIX}/bin)
-
-# Enable C++20 compiler features.
+set_target_properties(${TARGET_NAME} PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR})
 target_compile_features(${TARGET_NAME} PRIVATE cxx_std_23)
-
-# Remove those pesky min/max macros defined in global scope.
-target_compile_definitions(${TARGET_NAME} PUBLIC NOMINMAX)
 
 AddTargetInclude(${TARGET_NAME})
 AddTargetInstall(${TARGET_NAME} Renderer)
 
-target_link_libraries(${TARGET_NAME} PRIVATE simple_utilpp)
-target_link_libraries(${TARGET_NAME} PRIVATE simple_logger)
+target_link_libraries(${TARGET_NAME} PRIVATE UTILPP::simple_utilpp)
+target_link_libraries(${TARGET_NAME} PRIVATE UTILPP::simple_logger)
 target_link_libraries(${TARGET_NAME} PRIVATE Pal::Sigslot)
-target_link_libraries(${TARGET_NAME} PRIVATE DirectXTex)
-target_link_libraries(${TARGET_NAME} PRIVATE DirectXTK)
-target_link_libraries(${TARGET_NAME} PRIVATE assimp)
-target_link_libraries(${TARGET_NAME} PRIVATE gainputstatic)
-target_link_libraries(${TARGET_NAME} PRIVATE glm)
-target_link_libraries(${TARGET_NAME} PRIVATE stduuid)
-target_link_libraries(${TARGET_NAME} PRIVATE imgui_a)
-target_link_libraries(${TARGET_NAME} PRIVATE d3d12.lib)
-target_link_libraries(${TARGET_NAME} PRIVATE dxgi.lib)
-target_link_libraries(${TARGET_NAME} PRIVATE d3dcompiler.lib)
-target_link_libraries(${TARGET_NAME} PRIVATE dxgi.lib)
-target_link_libraries(${TARGET_NAME} PRIVATE dxguid.lib)
-target_link_libraries(${TARGET_NAME} PRIVATE SDL2::SDL2)
+target_link_libraries(${TARGET_NAME} PRIVATE Microsoft::DirectXTex)
+target_link_libraries(${TARGET_NAME} PRIVATE Microsoft::DirectXTK)
+target_link_libraries(${TARGET_NAME} PRIVATE assimp::assimp)
+#target_link_libraries(${TARGET_NAME} PRIVATE gainputstatic)
+target_link_libraries(${TARGET_NAME} PRIVATE glm::glm)
+target_link_libraries(${TARGET_NAME} PRIVATE imgui::imgui_a)
+target_link_libraries(${TARGET_NAME} PRIVATE SDL3::SDL3-static)
+target_link_libraries(${TARGET_NAME} PRIVATE D3D12::d3d12)
+target_link_libraries(${TARGET_NAME} PRIVATE DXGI::dxgi)
+target_link_libraries(${TARGET_NAME} PRIVATE D3DCompiler::d3dcompiler)
+target_link_libraries(${TARGET_NAME} PRIVATE DXGUID::dxguid)
+target_link_libraries(${TARGET_NAME} PRIVATE XInput::xinput)
+
 
 #get_directory_property(ASSIMP_RUNTIME_OUTPUT_DIRECTORY DIRECTORY ${PROJECT_SOURCE_DIR}/ThirdParty/assimp DEFINITION ASSIMP_RUNTIME_OUTPUT_DIRECTORY)
 

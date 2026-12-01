@@ -226,14 +226,14 @@ bool Editor::LoadContent()
     c->UploadResource(commandList);
     //// Create some geometry to render.
     //m_Cube     = commandList->CreateCube();
-    //m_Sphere   = commandList->CreateSphere();
+    //Sphere   = commandList->CreateSphere();
     //m_Cone     = commandList->CreateCone();
     //m_Cylinder = commandList->CreateCylinder();
     //m_Torus    = commandList->CreateTorus();
     //m_Plane    = commandList->CreatePlane();
 
     //// Create an inverted (reverse winding order) cube so the insides are not clipped.
-    //m_Skybox = commandList->CreateCube( 1.0f, true );
+    //Skybox = commandList->CreateCube( 1.0f, true );
 
     // Load some textures
     m_DefaultTexture = commandList->LoadTextureFromFile(L"Assets/Textures/DefaultWhite.bmp", true);
@@ -1134,7 +1134,7 @@ void Editor::OnRender()
     //    commandList->SetGraphicsDynamicConstantBuffer( RootParameters::MatricesCB, matrices );
     //    commandList->SetGraphicsDynamicConstantBuffer( RootParameters::MaterialCB, lightMaterial );
 
-    //    m_Sphere->Accept( visitor );
+    //    Sphere->Accept( visitor );
     //}
 
     //for ( const auto& l: m_SpotLights )

@@ -1,7 +1,5 @@
 #pragma once
 
-#pragma once
-
 /**
  *  @file Adapter.h
  *  @date October 9, 2020
@@ -9,12 +7,13 @@
  *
  *  @brief Wrapper for IDXGIAdapter
  */
-
+#include <simple_os_defs.h>
 #include <d3d12.h>
 #include <dxgi1_6.h>
 #include <wrl/client.h>
 
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace dx12lib

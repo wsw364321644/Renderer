@@ -23,32 +23,32 @@ struct TAlignedBytes; // this intentionally won't compile, we don't support the 
 template<int32_t Size>
 struct TAlignedBytes<Size,1>
 {
-	uint8_t Pad[Size];
+    uint8_t Pad[Size];
 };
 
 
 // C++/CLI doesn't support alignment of native types in managed code, so we enforce that the element
 // size is a multiple of the desired alignment
 #ifdef __cplusplus_cli
-	#define IMPLEMENT_ALIGNED_STORAGE(Align) \
-		template<int32 Size>        \
-		struct TAlignedBytes<Size,Align> \
-		{ \
-			uint8 Pad[Size]; \
-			static_assert(Size % Align == 0, "CLR interop types must not be aligned."); \
-		};
+    #define IMPLEMENT_ALIGNED_STORAGE(Align) \
+        template<int32 Size>        \
+        struct TAlignedBytes<Size,Align> \
+        { \
+            uint8 Pad[Size]; \
+            static_assert(Size % Align == 0, "CLR interop types must not be aligned."); \
+        };
 #else
 /** A macro that implements TAlignedBytes for a specific alignment. */
 #define IMPLEMENT_ALIGNED_STORAGE(Align) \
-	template<int32_t Size>        \
-	struct TAlignedBytes<Size,Align> \
-	{ \
-		struct alignas(Align) TPadding \
-		{ \
-			uint8_t Pad[Size]; \
-		} ; \
-		TPadding Padding; \
-	};
+    template<int32_t Size>        \
+    struct TAlignedBytes<Size,Align> \
+    { \
+        struct alignas(Align) TPadding \
+        { \
+            uint8_t Pad[Size]; \
+        } ; \
+        TPadding Padding; \
+    };
 #endif
 
 // Implement TAlignedBytes for these alignments.
@@ -62,11 +62,11 @@ IMPLEMENT_ALIGNED_STORAGE(2);
 /** An untyped array of data with compile-time alignment and size derived from another type. */
 template<typename ElementType>
 struct TTypeCompatibleBytes :
-	public TAlignedBytes<
-		sizeof(ElementType),
-		alignof(ElementType)
-		>
+    public TAlignedBytes<
+        sizeof(ElementType),
+        alignof(ElementType)
+        >
 {
-	ElementType*		GetTypedPtr()		{ return (ElementType*)this;  }
-	const ElementType*	GetTypedPtr() const	{ return (const ElementType*)this; }
+    ElementType*        GetTypedPtr()       { return (ElementType*)this;  }
+    const ElementType*  GetTypedPtr() const { return (const ElementType*)this; }
 };

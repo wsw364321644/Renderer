@@ -19,11 +19,11 @@
 *.nupkg
 *.cso
 
-build
+
 CMakeSettings.json
-.vs
-Bin
-Assets
-out
-logs
-external
+
+.vs/
+out/
+build*/
+external/
+_*/

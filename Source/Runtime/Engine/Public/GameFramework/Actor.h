@@ -2,7 +2,6 @@
 #include <list>
 #include <memory>
 #include <string>
-#include <uuid.h>
 #include <Templates/Event.h>
 #include "Component/ActorComponent.h"
 #include "Component/StaticMeshComponent.h"
@@ -80,7 +79,7 @@ public:
 
 
 
-    uuids::uuid GetID() {
+    std::string& GetID() {
         return ID;
     }
 
@@ -91,6 +90,6 @@ public:
 
 private:
 
-    uuids::uuid ID;
+    std::string ID;
     std::list<std::shared_ptr<ActorComponent>> ChildComponents;
 };

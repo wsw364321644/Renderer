@@ -10,6 +10,7 @@
 
 #include <DirectXMath.h>
 
+#include <simple_os_defs.h>
 #include <d3d12.h>
 
 namespace dx12lib

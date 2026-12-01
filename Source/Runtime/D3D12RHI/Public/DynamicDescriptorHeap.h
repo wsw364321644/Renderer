@@ -17,6 +17,7 @@
 #include <wrl.h>
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <queue>
 

@@ -10,10 +10,10 @@ class SWindow :public SCompoundWidget {
 
     
 public:
-	SWindow();
+    SWindow();
     virtual ~SWindow();
 
-	void SetPlatformWindow(std::shared_ptr<FGenericWindow> window);
+    void SetPlatformWindow(std::shared_ptr<FGenericWindow> window);
     std::shared_ptr<FGenericWindow> GetNativeWindow() { return NativeWindow; };
     std::shared_ptr<const FGenericWindow> GetNativeWindow() const { return NativeWindow; };
 
@@ -184,5 +184,5 @@ protected:
 
 private:
 
-	std::shared_ptr<FGenericWindow> NativeWindow;
+    std::shared_ptr<FGenericWindow> NativeWindow;
 };

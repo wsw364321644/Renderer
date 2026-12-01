@@ -8,11 +8,11 @@ struct ImGuiContext;
 
 class SImguiContent :public SWidget{
 
-	
+    
 public:
     SImguiContent();
-	virtual ~SImguiContent();
+    virtual ~SImguiContent();
 
 private:
-	ImGuiContext* m_pImGuiCtx;
+    ImGuiContext* m_pImGuiCtx;
 };

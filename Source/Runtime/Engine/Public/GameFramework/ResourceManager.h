@@ -3,6 +3,7 @@
 #include <memory>
 #include <string>
 #include<map>
+#include <simple_os_defs.h>
 #include "Misc/MathHelper.h"
 #include "DirectXTex.h"
 

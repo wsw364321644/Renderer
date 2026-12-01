@@ -31,8 +31,7 @@
 #include <Windows/ReadDirectoryChanges.h>
 #include "GenericPlatform/GameFrameworkPCH.h"
 
-#define WIN32_LEAN_AND_MEAN
-#include <Windows.h>
+#include <simple_os_defs.h>
 #include <Shlwapi.h>
 // The namespace is a convenience to emphasize that these are internals
 // interfaces.  The namespace can be safely removed if you need to.

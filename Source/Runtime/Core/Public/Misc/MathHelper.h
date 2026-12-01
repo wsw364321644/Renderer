@@ -2,26 +2,26 @@
 
 #include <DirectXMath.h>
 namespace MathHelper {
-	// Helper function to compute a point on a unit circle aligned to the x,z plane and centered at the origin.
-	inline DirectX::XMVECTOR GetCircleVector(size_t i, size_t tessellation) noexcept {
-		float angle = float(i) * DirectX::XM_2PI / float(tessellation);
-		float dx, dz;
+    // Helper function to compute a point on a unit circle aligned to the x,z plane and centered at the origin.
+    inline DirectX::XMVECTOR GetCircleVector(size_t i, size_t tessellation) noexcept {
+        float angle = float(i) * DirectX::XM_2PI / float(tessellation);
+        float dx, dz;
 
-		DirectX::XMScalarSinCos(&dx, &dz, angle);
+        DirectX::XMScalarSinCos(&dx, &dz, angle);
 
-		DirectX::XMVECTORF32 v = { { { dx, 0, dz, 0 } } };
-		return v;
-	}
-	// Helper function to compute a tangent vector at a point on a unit sphere aligned to the x,z plane.
-	inline DirectX::XMVECTOR GetCircleTangent(size_t i, size_t tessellation) noexcept {
-		float angle = (float(i) * DirectX::XM_2PI / float(tessellation)) + DirectX::XM_PIDIV2;
-		float dx, dz;
+        DirectX::XMVECTORF32 v = { { { dx, 0, dz, 0 } } };
+        return v;
+    }
+    // Helper function to compute a tangent vector at a point on a unit sphere aligned to the x,z plane.
+    inline DirectX::XMVECTOR GetCircleTangent(size_t i, size_t tessellation) noexcept {
+        float angle = (float(i) * DirectX::XM_2PI / float(tessellation)) + DirectX::XM_PIDIV2;
+        float dx, dz;
 
-		DirectX::XMScalarSinCos(&dx, &dz, angle);
+        DirectX::XMScalarSinCos(&dx, &dz, angle);
 
-		DirectX::XMVECTORF32 v = { { { dx, 0, dz, 0 } } };
-		return v;
-	}
+        DirectX::XMVECTORF32 v = { { { dx, 0, dz, 0 } } };
+        return v;
+    }
 }
 
 

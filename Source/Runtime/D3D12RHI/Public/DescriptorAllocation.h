@@ -11,7 +11,7 @@
  *  http://diligentgraphics.com/diligent-engine/architecture/d3d12/variable-size-memory-allocations-manager/
  *  Date Accessed: May 9, 2018
  */
-
+#include <simple_os_defs.h>
 #include <d3d12.h>
 
 #include <cstdint>

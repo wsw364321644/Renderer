@@ -12,6 +12,7 @@
  */
 
 #include <DirectXMath.h>  // For XMFLOAT2
+#include <simple_os_defs.h>
 #include <d3d12.h>        // For D3D12_VIEWPORT
 
 #include <cstdint>
