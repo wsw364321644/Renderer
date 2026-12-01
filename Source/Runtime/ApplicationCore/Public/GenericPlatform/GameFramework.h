@@ -57,16 +57,6 @@ public:
     std::weak_ptr<FGameInstance> CreateGameInstance(std::string name);
 
     /**
-     * Inform the input manager of changes to the size of the display.
-     * This is needed for gainput to normalize mouse inputs.
-     * NOTE: Only use this on a single window's Resize event!
-     *
-     * @param width The width of the window's client area (in pixels).
-     * @param height The height of the window's client area (in pixels).
-     */
-    void SetDisplaySize( int width, int height );
-
-    /**
      * Process joystick and keyboard events. This should be called once per
      * frame before updating the game logic.
      */
